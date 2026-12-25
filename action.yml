@@ -1,5 +1,5 @@
 name: "Agent Docs Readability CI Gate"
-description: "Check deterministic HTTP agent-readability signals (text/markdown, /llms.txt excluding POST-only 405 MCP endpoints, No-JS words, WAF 403) in CI."
+description: "Audit HTTP agent-readability signals (text/markdown, /llms.txt, No-JS words, WAF 403) for API docs in CI."
 author: "OrnitoRank (emirflux)"
 branding:
   icon: "check-circle"
