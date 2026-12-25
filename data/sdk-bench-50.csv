@@ -1,0 +1,51 @@
+name,category,docs_url,status,http_status,agent_dx_score,supports_markdown,html_tokens_est,markdown_tokens_est,token_savings_pct,llms_txt_found,llms_full_found,llms_links_checked,llms_dead_links,visible_words_nojs,code_blocks_pre,js_shell_risk,has_well_known_mcp,has_openapi_json,search_bots_blocked,training_bots_blocked,findings
+SuperTokens,Auth,https://supertokens.com/docs,ok,200,100,True,86579,1243,98.6,True,True,8,0,1126,0,False,True,True,,,
+WorkOS,Auth,https://workos.com/docs,ok,200,100,True,25715,27573,0.0,True,True,8,0,700,1,False,True,True,,,
+FusionAuth,Auth,https://fusionauth.io/docs,ok,200,96,True,58065,3922,93.2,True,False,8,0,3567,1,False,False,False,,,NO_OPENAPI_OR_MCP
+Ory,Auth,https://www.ory.sh/docs,ok,200,96,True,69948,1455,97.9,True,True,8,0,764,0,False,False,False,,,NO_OPENAPI_OR_MCP
+Stytch,Auth,https://stytch.com/docs,ok,200,96,True,39549,770,98.1,True,True,8,0,743,0,False,False,False,,,NO_OPENAPI_OR_MCP
+Clerk,Auth,https://clerk.com/docs,ok,200,94,True,87500,2498,97.1,True,True,8,1,1219,0,False,False,True,,,LLMS_DEAD_LINKS
+Better Auth,Auth,https://better-auth.com/docs,ok,200,90,True,87500,301,99.7,True,False,4,1,1040,0,False,False,False,,,LLMS_DEAD_LINKS|NO_OPENAPI_OR_MCP
+Descope,Auth,https://docs.descope.com,ok,200,86,False,87500,0,0.0,True,True,8,0,6847,0,False,False,False,,,NO_TEXT_MARKDOWN|NO_OPENAPI_OR_MCP
+Kinde,Auth,https://docs.kinde.com,ok,200,86,False,36049,0,0.0,True,True,8,0,568,0,False,False,False,,,NO_TEXT_MARKDOWN|NO_OPENAPI_OR_MCP
+Auth0,Auth,https://auth0.com/docs,ok,200,84,True,87500,576,99.3,True,True,8,2,3964,0,False,False,False,,,LLMS_DEAD_LINKS|NO_OPENAPI_OR_MCP
+Neon,Database & Backend,https://neon.tech/docs,ok,200,100,True,87500,8248,90.6,True,True,8,0,1953,0,False,False,True,,,
+Turso,Database & Backend,https://docs.turso.tech,ok,200,100,True,43051,814,98.1,True,True,8,0,1180,0,False,True,False,,,
+MongoDB,Database & Backend,https://www.mongodb.com/docs,ok,200,96,True,87500,705,99.2,True,False,8,0,1461,2,False,False,False,,,NO_OPENAPI_OR_MCP
+PlanetScale,Database & Backend,https://planetscale.com/docs,ok,200,96,True,41780,1284,96.9,True,False,8,0,2261,0,False,False,False,,,NO_OPENAPI_OR_MCP
+Upstash,Database & Backend,https://upstash.com/docs,ok,200,96,True,40554,498,98.8,True,True,8,0,307,0,False,False,False,,,NO_OPENAPI_OR_MCP
+Appwrite,Database & Backend,https://appwrite.io/docs,ok,200,90,False,81470,0,0.0,True,True,8,0,1133,0,False,True,True,,,NO_TEXT_MARKDOWN
+Prisma,Database & Backend,https://www.prisma.io/docs,ok,200,90,False,87500,0,0.0,True,True,8,0,2256,4,False,True,True,,,NO_TEXT_MARKDOWN
+Supabase,Database & Backend,https://supabase.com/docs,ok,200,90,False,80713,0,0.0,True,True,8,0,793,1,False,False,True,,,NO_TEXT_MARKDOWN
+CockroachDB,Database & Backend,https://www.cockroachlabs.com/docs,ok,200,84,True,87500,3051,96.5,True,False,8,2,6457,3,False,False,False,,,LLMS_DEAD_LINKS|NO_OPENAPI_OR_MCP
+Convex,Database & Backend,https://docs.convex.dev,ok,200,74,True,1030,15008,0.0,True,True,8,0,3,0,True,False,False,,,JS_SHELL_RISK|NO_OPENAPI_OR_MCP
+Knock,Email & Notifications,https://docs.knock.app,ok,200,100,True,87500,25944,70.3,True,True,8,0,591,0,False,False,True,,,
+Loops,Email & Notifications,https://loops.so/docs,ok,200,100,True,51306,911,98.2,True,True,8,0,2835,0,False,True,True,,,
+Novu,Email & Notifications,https://docs.novu.co,ok,200,100,True,74833,1102,98.5,True,True,8,0,3037,0,False,True,True,,,
+Plunk,Email & Notifications,https://docs.useplunk.com,ok,200,100,True,38470,140,99.6,True,False,8,0,243,2,False,False,True,,,
+Brevo,Email & Notifications,https://developers.brevo.com,ok,200,96,True,63703,797,98.7,True,True,8,0,992,4,False,False,False,,,NO_OPENAPI_OR_MCP
+Mailgun,Email & Notifications,https://documentation.mailgun.com,ok,200,96,True,74790,0,100.0,True,False,8,0,169,0,False,False,False,,,NO_OPENAPI_OR_MCP
+Postmark,Email & Notifications,https://postmarkapp.com/developer,ok,200,96,True,21129,3397,83.9,True,False,8,0,1463,0,False,False,False,,,NO_OPENAPI_OR_MCP
+Resend,Email & Notifications,https://resend.com/docs,ok,200,94,True,48487,683,98.6,True,True,8,1,4058,0,False,True,True,,,LLMS_DEAD_LINKS
+SendGrid,Email & Notifications,https://docs.sendgrid.com,ok,200,88,True,76492,3225,95.8,False,False,0,0,1492,8,False,False,False,,,LLMS_TXT_MISSING|NO_OPENAPI_OR_MCP
+Twilio,Email & Notifications,https://www.twilio.com/docs,ok,200,88,True,57312,2474,95.7,True,False,8,2,1257,0,False,True,False,,,LLMS_DEAD_LINKS
+Creem,Payments & Billing,https://docs.creem.io,ok,200,100,True,69725,2546,96.3,True,True,8,0,3181,7,False,True,False,,,
+Paddle,Payments & Billing,https://developer.paddle.com,ok,200,96,True,87500,1609,98.2,True,True,8,0,1026,12,False,False,False,,,NO_OPENAPI_OR_MCP
+Recurly,Payments & Billing,https://docs.recurly.com,ok,200,96,True,40257,2204,94.5,True,True,8,0,220,0,False,False,False,,,NO_OPENAPI_OR_MCP
+Stripe,Payments & Billing,https://docs.stripe.com,ok,200,96,True,87500,647,99.3,True,False,8,0,2570,162,False,False,False,,,NO_OPENAPI_OR_MCP
+Polar,Payments & Billing,https://docs.polar.sh,ok,200,94,True,64433,1380,97.9,True,True,8,1,2740,1,False,True,True,,,LLMS_DEAD_LINKS
+Adyen,Payments & Billing,https://docs.adyen.com,ok,200,86,False,87500,0,0.0,True,True,8,0,622,0,False,False,False,,,NO_TEXT_MARKDOWN|NO_OPENAPI_OR_MCP
+Chargebee,Payments & Billing,https://apidocs.chargebee.com,ok,200,86,False,40833,0,0.0,True,False,8,0,980,0,False,False,False,,,NO_TEXT_MARKDOWN|NO_OPENAPI_OR_MCP
+PayPal,Payments & Billing,https://developer.paypal.com/docs,ok,200,86,False,29254,0,0.0,True,True,8,0,207,0,False,False,False,,,NO_TEXT_MARKDOWN|NO_OPENAPI_OR_MCP
+Square,Payments & Billing,https://developer.squareup.com/docs,ok,200,86,False,39099,0,0.0,True,True,8,0,567,0,False,False,False,,,NO_TEXT_MARKDOWN|NO_OPENAPI_OR_MCP
+Lemon Squeezy,Payments & Billing,https://docs.lemonsqueezy.com,ok,200,78,False,71294,0,0.0,False,False,0,0,574,0,False,False,False,,,NO_TEXT_MARKDOWN|LLMS_TXT_MISSING|NO_OPENAPI_OR_MCP
+Cloudflare,Scraping & AI Infra,https://developers.cloudflare.com,ok,200,100,True,53252,3792,92.9,True,True,8,0,1708,0,False,False,True,,,
+Exa,Scraping & AI Infra,https://docs.exa.ai,ok,200,100,True,87500,3485,96.0,True,True,8,0,2948,18,False,True,False,,,
+Firecrawl,Scraping & AI Infra,https://docs.firecrawl.dev,ok,200,100,True,87500,4622,94.7,True,True,8,0,2526,20,False,True,False,,,
+Tavily,Scraping & AI Infra,https://docs.tavily.com,ok,200,100,True,74401,1841,97.5,True,True,8,0,2197,8,False,True,False,,,
+Vercel,Scraping & AI Infra,https://vercel.com/docs,ok,200,100,True,87500,1339,98.5,True,False,8,0,1112,1,False,False,True,,,
+Meilisearch,Scraping & AI Infra,https://www.meilisearch.com/docs,ok,200,96,True,51109,1419,97.2,True,True,8,0,2105,0,False,False,False,,,NO_OPENAPI_OR_MCP
+Sentry,Scraping & AI Infra,https://docs.sentry.io,ok,200,96,True,46489,6729,85.5,True,False,8,0,383,4,False,False,False,,,NO_OPENAPI_OR_MCP
+OpenRouter,Scraping & AI Infra,https://openrouter.ai/docs,ok,200,94,True,87500,6920,92.1,True,True,8,1,1696,14,False,False,True,,,LLMS_DEAD_LINKS
+PostHog,Scraping & AI Infra,https://posthog.com/docs,ok,200,90,False,87500,0,0.0,True,True,8,0,5855,0,False,False,True,,,NO_TEXT_MARKDOWN
+Algolia,Scraping & AI Infra,https://www.algolia.com/doc,waf_blocked,403,,False,1303,0,0.0,False,False,0,0,0,0,False,False,False,,,HTTP_403_WAF
