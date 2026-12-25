@@ -1,6 +1,6 @@
-category,total,reachable,waf_blocked,mean_dx_score,markdown_pct,llms_txt_pct,llms_dead_links_sites,js_shell_sites
-Auth,10,10,0,92.8,80.0,100.0,3,0
-Database & Backend,10,10,0,91.6,70.0,100.0,1,1
-Email & Notifications,10,10,0,95.8,100.0,90.0,2,0
-Payments & Billing,10,10,0,90.4,50.0,90.0,1,0
-Scraping & AI Infra,10,9,1,97.3,88.9,100.0,1,0
+category,total,reachable,waf_blocked,transport_errors,mean_dx_score,markdown_pct,llms_txt_pct,llms_dead_links_sites,js_shell_sites
+Auth,10,10,0,0,95.2,80.0,100.0,0,0
+Database & Backend,10,10,0,0,91.6,70.0,100.0,1,1
+Email & Notifications,10,10,0,0,97.6,100.0,90.0,0,0
+Payments & Billing,10,10,0,0,89.8,50.0,90.0,2,0
+Scraping & AI Infra,10,9,1,0,98.0,88.9,100.0,0,0

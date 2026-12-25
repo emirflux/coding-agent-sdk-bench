@@ -1,33 +1,37 @@
 # Launch Kit — Coding-Agent SDK Bench (`v2026.12.25`, Global)
 
-## 1. Show HN
-**Title:** `Show HN: We benchmarked 50 top API docs on how Claude Code & Cursor read them`
+> **Important Hacker News Reminder:** HN asks founders not to submit AI-generated or AI-edited text. Use the facts below as a **research outline** and rewrite your Show HN title, post, and replies in your own natural voice.
 
-**Body:**
-```text
-Developers increasingly let Claude Code, Cursor, and Codex pick SDKs (Auth, DB, Payments, Email, AI Infra) directly from live docs. So we ran a polite, reproducible HTTP benchmark across 50 popular API/SDK docs (MIT, CSV/JSON):
-https://github.com/emirflux/coding-agent-sdk-bench
+## 1. Show HN (Outline — Rewrite in Your Own Words)
+**Title ideas (plain, understated, no hype):**
+- `Show HN: A benchmark of API documentation for coding agents`
+- `Show HN: Measuring HTTP readability signals across 50 API docs`
 
-Key findings from the live crawl (49/50 reachable, 0 network errors):
-- 1 / 50 (Algolia) returned HTTP 403 WAF block to our polite crawler
-- 1 / 49 (Convex) flagged JS-shell risk on raw no-JS HTML
-- 8 / 49 had broken 404/403 links inside their live /llms.txt (Auth0: 2 dead, CockroachDB: 2 dead, Twilio: 2 dead, Better Auth: 1, Clerk: 1, Polar: 1, Resend: 1, OpenRouter: 1)
-- 11 / 49 still don't support `Accept: text/markdown` negotiation (including Supabase, Appwrite, Prisma, PostHog, PayPal, Square, Adyen, Chargebee, Kinde, Descope, Lemon Squeezy)
-- 14 / 50 hit 100/100 (WorkOS, SuperTokens, Turso, Neon, Creem, Loops, Plunk, Novu, Knock, Tavily, Exa, Firecrawl, Cloudflare, Vercel)
-
-Reproduce it yourself (`python bench/run_sdk_docs_bench.py`) or test your own docs live at https://ornitorank.me/tools/agent-docs-qa.
-PRs welcome to add more SDKs or re-run after fixes!
-```
+**Key verified facts to mention (`2026-12-25 UTC`, `OrnitoBot/1.0`):**
+- Repo: `https://github.com/emirflux/coding-agent-sdk-bench` (MIT, reproducible Python script, CSV/JSON + raw HTTP evidence)
+- Methodology: `METHODOLOGY.md` (explicitly NOT live Claude Code / Cursor task execution — deterministic agent-readability HTTP signals)
+- `49 / 50` returned HTTP `200` (`0` transport/network errors)
+- `1 / 50` (`Algolia` at `https://www.algolia.com/doc`) returned HTTP `403` Cloudflare challenge to `OrnitoBot/1.0` (note: does not prove verified OpenAI/Anthropic bot IP ranges are blocked)
+- `1 / 49` (`Convex`, score `74/100`) returned `JS_SHELL_RISK` (only 3 visible words in raw no-JS HTML)
+- `11 / 49` (`22.4%`) did not negotiate `Accept: text/markdown` (Supabase, Appwrite, Prisma, PostHog, PayPal, Square, Adyen, Chargebee, Kinde, Descope, Lemon Squeezy)
+- `3 / 49` had true non-405 broken links in our up-to-8-link `/llms.txt` sample:
+  - CockroachDB: 2× `404` (`/download/`, `/pricing.json`)
+  - Polar: 1× `404` (`/docs/package.json`)
+  - Square: 1× `503` (`/docs/build-basics/common-api-patterns/idempotency`)
+- We caught and **excluded** `6` sites (`8` endpoints: Clerk, Auth0, Better Auth, Resend, Twilio, OpenRouter) returning `HTTP 405` on `GET` because those are likely `POST`-only MCP endpoints — logged separately in `data/verification-evidence.md` with zero penalty.
+- `18 / 49` scored `100/100` on the HTTP heuristics (mean `94.4`).
+- Payments & Billing averaged lowest (`89.8`, `50%` `text/markdown`); Email & Notifications led Markdown (`100%`).
+- Free self-test: `https://ornitorank.me/tools/agent-docs-qa?utm_source=hn&utm_medium=show_hn`
 
 ## 2. X / Twitter Thread (Tag Audited DevRel Teams Politely)
-1. `We tested 50 top API/SDK docs (Auth, DB, Payments, Email, AI Infra) on how cleanly Claude Code & Cursor actually read them. Full CSV/JSON + reproducible script inside 🧵`
-2. `Surprises from the live crawl:\n• Algolia: HTTP 403 WAF block\n• Convex: JS-shell risk on raw HTML\n• Lemon Squeezy: no text/markdown AND no /llms.txt\n• 8 docs have broken links inside /llms.txt (Auth0, CockroachDB, Twilio, Clerk, Polar, Resend, Better Auth, OpenRouter)`
-3. `11 major docs still don't negotiate Accept: text/markdown (Supabase, PostHog, Prisma, Appwrite, PayPal, Square, Adyen, Chargebee, Kinde, Descope, Lemon Squeezy) — forcing coding agents to burn extra context tokens on HTML wrappers.`
-4. `100/100 Agent DX leaders: WorkOS, SuperTokens, Turso, Neon, Creem, Loops, Plunk, Novu, Knock, Tavily, Exa, Firecrawl, Cloudflare, Vercel.`
-5. `Full benchmark (MIT): https://github.com/emirflux/coding-agent-sdk-bench\nRe-test your docs free in 10s: https://ornitorank.me/tools/agent-docs-qa`
+1. `We tested HTTP agent-readability signals across 50 popular API/SDK docs (Auth, DB, Payments, Email, AI Infra). Full CSV/JSON, raw HTTP logs & reproducible script inside 🧵`
+2. `Verified findings (2026-12-25 UTC, 49/50 reachable, 0 transport errors):\n• Algolia: HTTP 403 WAF challenge to OrnitoBot/1.0\n• Convex: JS-shell risk (3 visible words, no JS)\n• 3 sites had non-405 errors in /llms.txt sample (CockroachDB 2x 404, Polar 1x 404, Square 1x 503)`
+3. `Methodology catch we're proud of: 6 docs (Clerk, Auth0, Better Auth, Resend, Twilio, OpenRouter) returned HTTP 405 on GET to MCP endpoints inside /llms.txt. We excluded 405s from dead-link penalties because they're POST-only MCP endpoints.`
+4. `11 / 49 docs still lack Accept: text/markdown (Supabase, PostHog, Prisma, Appwrite, PayPal, Square, Adyen, Chargebee, Kinde, Descope, Lemon Squeezy). Payments & Billing averaged lowest (89.8, 50% Markdown).`
+5. `Full data + METHODOLOGY.md + raw verification evidence:\nhttps://github.com/emirflux/coding-agent-sdk-bench\nTest your own docs free: https://ornitorank.me/tools/agent-docs-qa`
 
-## 3. Dev.to Article (`devtools`, `ai`, `claude`, `opensource`)
-**Title:** `I Benchmarked 50 Top API Docs for Claude Code & Cursor Readability (8 Had Broken /llms.txt Links)`
+## 3. Dev.to Article (`devtools`, `ai`, `documentation`, `opensource`)
+**Title:** `What We Learned Auditing HTTP Agent-Readability Across 50 API Docs (Including Our 405 Mistake)`
 
-## 4. Reddit (`r/ClaudeAI`, `r/cursor`, `r/SaaS`, `r/webdev`)
-**Title:** `We tested 50 popular API/SDK docs for coding-agent readability (text/markdown, broken /llms.txt links, WAF 403s) — open CSV/JSON + reproducible script`
+## 4. Reddit (`r/webdev`, `r/ClaudeAI`, `r/cursor`, `r/SaaS`)
+**Title:** `I measured HTTP readability signals across 50 popular API docs (text/markdown, /llms.txt link health, WAF 403s) — open CSV/JSON + raw logs`

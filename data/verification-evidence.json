@@ -1,0 +1,217 @@
+{
+  "generated_at_utc": "2026-12-25T09:51:39.242898+00:00",
+  "user_agent": "OrnitoBot/1.0 (+https://ornitorank.me/bot)",
+  "max_llms_links_sampled": 8,
+  "evidence_count": 10,
+  "items": [
+    {
+      "name": "Clerk",
+      "category": "Auth",
+      "docs_url": "https://clerk.com/docs",
+      "llms_url": "https://clerk.com/llms.txt",
+      "audited_at_utc": "2026-12-25T09:49:46.275833+00:00",
+      "user_agent": "OrnitoBot/1.0 (+https://ornitorank.me/bot)",
+      "raw_waf_detail": null,
+      "llms_dead_link_details": [],
+      "llms_405_details": [
+        {
+          "url": "https://mcp.clerk.com/mcp",
+          "final_url": "https://mcp.clerk.com/mcp",
+          "status": 405,
+          "content_type": "application/json",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "name": "Auth0",
+      "category": "Auth",
+      "docs_url": "https://auth0.com/docs",
+      "llms_url": "https://auth0.com/llms.txt",
+      "audited_at_utc": "2026-12-25T09:49:46.278526+00:00",
+      "user_agent": "OrnitoBot/1.0 (+https://ornitorank.me/bot)",
+      "raw_waf_detail": null,
+      "llms_dead_link_details": [],
+      "llms_405_details": [
+        {
+          "url": "https://auth0.com/docs/mcp",
+          "final_url": "https://auth0.com/docs/mcp",
+          "status": 405,
+          "content_type": "application/json",
+          "error": ""
+        },
+        {
+          "url": "https://mcp.auth0.com/mcp/management",
+          "final_url": "https://mcp.auth0.com/mcp/management",
+          "status": 405,
+          "content_type": "application/problem+json; charset=utf-8",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "name": "Better Auth",
+      "category": "Auth",
+      "docs_url": "https://better-auth.com/docs",
+      "llms_url": "https://better-auth.com/llms.txt",
+      "audited_at_utc": "2026-12-25T09:49:46.279566+00:00",
+      "user_agent": "OrnitoBot/1.0 (+https://ornitorank.me/bot)",
+      "raw_waf_detail": null,
+      "llms_dead_link_details": [],
+      "llms_405_details": [
+        {
+          "url": "https://mcp.better-auth.com/mcp",
+          "final_url": "https://mcp.better-auth.com/mcp",
+          "status": 405,
+          "content_type": "",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "name": "CockroachDB",
+      "category": "Database & Backend",
+      "docs_url": "https://www.cockroachlabs.com/docs",
+      "llms_url": "https://www.cockroachlabs.com/llms.txt",
+      "audited_at_utc": "2026-12-25T09:50:10.515203+00:00",
+      "user_agent": "OrnitoBot/1.0 (+https://ornitorank.me/bot)",
+      "raw_waf_detail": null,
+      "llms_dead_link_details": [
+        {
+          "url": "https://www.cockroachlabs.com/download/",
+          "final_url": "https://www.cockroachlabs.com/download/",
+          "status": 404,
+          "content_type": "text/html; charset=utf-8",
+          "error": ""
+        },
+        {
+          "url": "https://www.cockroachlabs.com/pricing.json",
+          "final_url": "https://www.cockroachlabs.com/pricing.json",
+          "status": 404,
+          "content_type": "text/html; charset=utf-8",
+          "error": ""
+        }
+      ],
+      "llms_405_details": []
+    },
+    {
+      "name": "Resend",
+      "category": "Email & Notifications",
+      "docs_url": "https://resend.com/docs",
+      "llms_url": "https://resend.com/llms.txt",
+      "audited_at_utc": "2026-12-25T09:50:42.459658+00:00",
+      "user_agent": "OrnitoBot/1.0 (+https://ornitorank.me/bot)",
+      "raw_waf_detail": null,
+      "llms_dead_link_details": [],
+      "llms_405_details": [
+        {
+          "url": "https://mcp.resend.com/mcp",
+          "final_url": "https://mcp.resend.com/mcp",
+          "status": 405,
+          "content_type": "application/json",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "name": "Twilio",
+      "category": "Email & Notifications",
+      "docs_url": "https://www.twilio.com/docs",
+      "llms_url": "https://www.twilio.com/llms.txt",
+      "audited_at_utc": "2026-12-25T09:50:57.084312+00:00",
+      "user_agent": "OrnitoBot/1.0 (+https://ornitorank.me/bot)",
+      "raw_waf_detail": null,
+      "llms_dead_link_details": [],
+      "llms_405_details": [
+        {
+          "url": "https://www.twilio.com/.well-known/mcp",
+          "final_url": "https://www.twilio.com/.well-known/mcp",
+          "status": 405,
+          "content_type": "application/json",
+          "error": ""
+        },
+        {
+          "url": "https://mcp.twilio.com/docs",
+          "final_url": "https://mcp.twilio.com/docs",
+          "status": 405,
+          "content_type": "application/json",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "name": "Polar",
+      "category": "Payments & Billing",
+      "docs_url": "https://docs.polar.sh",
+      "llms_url": "https://polar.sh/docs/llms.txt",
+      "audited_at_utc": "2026-12-25T09:50:22.207682+00:00",
+      "user_agent": "OrnitoBot/1.0 (+https://ornitorank.me/bot)",
+      "raw_waf_detail": null,
+      "llms_dead_link_details": [
+        {
+          "url": "https://polar.sh/docs/package.json",
+          "final_url": "https://polar.sh/docs/package.json",
+          "status": 404,
+          "content_type": "text/plain; charset=UTF-8",
+          "error": ""
+        }
+      ],
+      "llms_405_details": []
+    },
+    {
+      "name": "Square",
+      "category": "Payments & Billing",
+      "docs_url": "https://developer.squareup.com/docs",
+      "llms_url": "https://developer.squareup.com/llms.txt",
+      "audited_at_utc": "2026-12-25T09:50:31.730628+00:00",
+      "user_agent": "OrnitoBot/1.0 (+https://ornitorank.me/bot)",
+      "raw_waf_detail": null,
+      "llms_dead_link_details": [
+        {
+          "url": "https://developer.squareup.com/docs/build-basics/common-api-patterns/idempotency",
+          "final_url": "https://developer.squareup.com/docs/build-basics/common-api-patterns/idempotency",
+          "status": 503,
+          "content_type": "text/plain",
+          "error": ""
+        }
+      ],
+      "llms_405_details": []
+    },
+    {
+      "name": "OpenRouter",
+      "category": "Scraping & AI Infra",
+      "docs_url": "https://openrouter.ai/docs",
+      "llms_url": "https://openrouter.ai/llms.txt",
+      "audited_at_utc": "2026-12-25T09:51:16.071266+00:00",
+      "user_agent": "OrnitoBot/1.0 (+https://ornitorank.me/bot)",
+      "raw_waf_detail": null,
+      "llms_dead_link_details": [],
+      "llms_405_details": [
+        {
+          "url": "https://openrouter.ai/docs/mcp",
+          "final_url": "https://openrouter.ai/docs/mcp",
+          "status": 405,
+          "content_type": "application/json",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "name": "Algolia",
+      "category": "Scraping & AI Infra",
+      "docs_url": "https://www.algolia.com/doc",
+      "llms_url": "",
+      "audited_at_utc": "2026-12-25T09:51:08.895793+00:00",
+      "user_agent": "OrnitoBot/1.0 (+https://ornitorank.me/bot)",
+      "raw_waf_detail": {
+        "url": "https://www.algolia.com/doc",
+        "final_url": "https://www.algolia.com/doc",
+        "status": 403,
+        "content_type": "text/html; charset=UTF-8",
+        "snippet": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta nam"
+      },
+      "llms_dead_link_details": [],
+      "llms_405_details": []
+    }
+  ]
+}

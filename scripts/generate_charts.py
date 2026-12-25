@@ -47,7 +47,7 @@ def render_category_chart(data: dict[str, Any], theme_name: str) -> str:
     h = 430
     parts = [
         f'    <text x="32" y="42" font-size="22" font-weight="700" fill="{t["title"]}">Coding-Agent SDK Docs Readiness by Category (Dec 2026)</text>',
-        f'    <text x="32" y="66" font-size="13" fill="{t["muted"]}">Live OrnitoBot/1.0 audit of {s["total_sdks"]} top API/SDK docs — testing Claude Code &amp; Cursor readability</text>',
+        f'    <text x="32" y="66" font-size="13" fill="{t["muted"]}">Live OrnitoBot/1.0 audit of {s["total_sdks"]} API/SDK docs — agent-readability HTTP signals (not live agent task evals)</text>',
     ]
     kpis = [
         ("Reachable Docs", f"{s['reachable']} / {s['total_sdks']}", t["accent"]),

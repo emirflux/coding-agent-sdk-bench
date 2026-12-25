@@ -2,7 +2,7 @@
   <rect width="960" height="430" rx="14" fill="#0b1120" stroke="#1e293b" stroke-width="1"/>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Inter, Roboto, sans-serif">
     <text x="32" y="42" font-size="22" font-weight="700" fill="#f8fafc">Coding-Agent SDK Docs Readiness by Category (Dec 2026)</text>
-    <text x="32" y="66" font-size="13" fill="#94a3b8">Live OrnitoBot/1.0 audit of 50 top API/SDK docs — testing Claude Code &amp; Cursor readability</text>
+    <text x="32" y="66" font-size="13" fill="#94a3b8">Live OrnitoBot/1.0 audit of 50 API/SDK docs — agent-readability HTTP signals (not live agent task evals)</text>
     <rect x="32" y="86" width="212" height="62" rx="10" fill="#111827" stroke="#1e293b"/>
     <text x="46" y="108" font-size="11" fill="#94a3b8">Reachable Docs</text>
     <text x="46" y="134" font-size="19" font-weight="800" fill="#a78bfa">49 / 50</text>
@@ -17,8 +17,8 @@
     <text x="730" y="134" font-size="19" font-weight="800" fill="#f87171">1 WAF · 1 JS</text>
     <text x="226" y="198" font-size="13" font-weight="600" text-anchor="end" fill="#cbd5e1">Auth</text>
     <rect x="240" y="184" width="500" height="20" rx="5" fill="#1e293b"/>
-    <rect x="240" y="184" width="463" height="20" rx="5" fill="#34d399"/>
-    <text x="754" y="199" font-size="13" font-weight="700" fill="#34d399">92.8</text>
+    <rect x="240" y="184" width="476" height="20" rx="5" fill="#34d399"/>
+    <text x="754" y="199" font-size="13" font-weight="700" fill="#34d399">95.2</text>
     <text x="802" y="199" font-size="11" fill="#94a3b8">MD 80% · llms 100%</text>
     <text x="226" y="240" font-size="13" font-weight="600" text-anchor="end" fill="#cbd5e1">Database &amp; Backend</text>
     <rect x="240" y="226" width="500" height="20" rx="5" fill="#1e293b"/>
@@ -27,18 +27,18 @@
     <text x="802" y="241" font-size="11" fill="#94a3b8">MD 70% · llms 100%</text>
     <text x="226" y="282" font-size="13" font-weight="600" text-anchor="end" fill="#cbd5e1">Email &amp; Notifications</text>
     <rect x="240" y="268" width="500" height="20" rx="5" fill="#1e293b"/>
-    <rect x="240" y="268" width="479" height="20" rx="5" fill="#34d399"/>
-    <text x="754" y="283" font-size="13" font-weight="700" fill="#34d399">95.8</text>
+    <rect x="240" y="268" width="488" height="20" rx="5" fill="#34d399"/>
+    <text x="754" y="283" font-size="13" font-weight="700" fill="#34d399">97.6</text>
     <text x="802" y="283" font-size="11" fill="#94a3b8">MD 100% · llms 90%</text>
     <text x="226" y="324" font-size="13" font-weight="600" text-anchor="end" fill="#cbd5e1">Payments &amp; Billing</text>
     <rect x="240" y="310" width="500" height="20" rx="5" fill="#1e293b"/>
-    <rect x="240" y="310" width="452" height="20" rx="5" fill="#34d399"/>
-    <text x="754" y="325" font-size="13" font-weight="700" fill="#34d399">90.4</text>
+    <rect x="240" y="310" width="449" height="20" rx="5" fill="#34d399"/>
+    <text x="754" y="325" font-size="13" font-weight="700" fill="#34d399">89.8</text>
     <text x="802" y="325" font-size="11" fill="#94a3b8">MD 50% · llms 90%</text>
     <text x="226" y="366" font-size="13" font-weight="600" text-anchor="end" fill="#cbd5e1">Scraping &amp; AI Infra</text>
     <rect x="240" y="352" width="500" height="20" rx="5" fill="#1e293b"/>
-    <rect x="240" y="352" width="486" height="20" rx="5" fill="#34d399"/>
-    <text x="754" y="367" font-size="13" font-weight="700" fill="#34d399">97.3</text>
+    <rect x="240" y="352" width="490" height="20" rx="5" fill="#34d399"/>
+    <text x="754" y="367" font-size="13" font-weight="700" fill="#34d399">98.0</text>
     <text x="802" y="367" font-size="11" fill="#94a3b8">MD 89% · llms 100%</text>
     <text x="32" y="412" font-size="11" fill="#94a3b8">Reproduce: python bench/run_sdk_docs_bench.py · Live re-test: ornitorank.me/tools/agent-docs-qa</text>
   </g>

@@ -1,19 +1,24 @@
-**English** · [简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md) · [Methodology](METHODOLOGY.md) · [Raw Evidence](data/verification-evidence.md)
 
 # Coding-Agent SDK Bench (`v2026.12.25`)
 
-**Live benchmark of 50 top API/SDK docs across Auth, Database, Payments, Email & AI Infra — measuring how cleanly Claude Code, Cursor, Codex, and Windsurf actually read them.**
+**Open, reproducible benchmark measuring deterministic agent-readability HTTP signals across 50 popular API/SDK documentation sites (Auth, Database, Payments, Email & AI Infra).**
 
-- **Developers don't Google SDKs anymore — coding agents pick them.** If your docs return WAF 403s, empty JS shells, dead `/llms.txt` links, or bloated HTML instead of Markdown, agents stall, hallucinate outdated APIs, and switch to a rival SDK.
-- **49 / 50 reachable** (`0` network errors, live `OrnitoBot/1.0` crawl on `2026-12-25`):
-  - **1 / 50 (`Algolia`)** returned **HTTP 403 WAF block**.
-  - **1 / 49 (`Convex`, 74/100)** triggered **`JS_SHELL_RISK`** on raw no-JS HTML.
-  - **8 / 49 (16.3%)** have **broken links inside `/llms.txt`** — `Auth0` (`2`), `CockroachDB` (`2`), `Twilio` (`2`), `Better Auth` (`1`), `Clerk` (`1`), `Polar` (`1`), `Resend` (`1`), `OpenRouter` (`1`).
-  - **11 / 49 (22.4%)** still lack **`Accept: text/markdown`** negotiation — `Supabase`, `Appwrite`, `Prisma`, `PostHog`, `PayPal`, `Square`, `Adyen`, `Chargebee`, `Kinde`, `Descope`, `Lemon Squeezy`.
-  - **Payments & Billing** scored lowest overall (`90.4` mean, only **50%** `text/markdown`); **Email & Notifications** led Markdown adoption (**100%**).
+> **Scope note:** This benchmark measures **HTTP accessibility & readability signals** (`OrnitoBot/1.0`, live crawl on `2026-12-25 UTC`). It does **not** run Claude Code, Cursor, or Codex on live coding tasks, and makes no causal claim that agents fail or switch SDKs solely because of these scores. See [`METHODOLOGY.md`](METHODOLOGY.md) for the exact heuristic formula and sampling limits.
 
-**Download Data:** [`sdk-bench-50.csv`](data/sdk-bench-50.csv) · [`sdk-bench-50.json`](data/sdk-bench-50.json) · [`category-summary.csv`](data/category-summary.csv)  
-**Re-test your own docs free:** [ornitorank.me/tools/agent-docs-qa](https://ornitorank.me/tools/agent-docs-qa?utm_source=github&utm_medium=coding_agent_sdk_bench) · **Powered by:** [OrnitoRank (MIT)](https://github.com/emirflux/ornitorank)
+- **49 / 50 reachable HTTP `200`** (**`0` transport/network errors**, `1` HTTP `403` WAF block):
+  - **1 / 50 (`Algolia`)** returned **HTTP `403` WAF challenge** (`Just a moment...`) to `OrnitoBot/1.0`. *(Does not prove verified OpenAI/Anthropic bot IP ranges are blocked.)*
+  - **1 / 49 (`Convex`, `74/100`)** triggered **`JS_SHELL_RISK`** (`3` visible words in raw no-JS HTML).
+  - **11 / 49 (`22.4%`)** do not negotiate **`Accept: text/markdown`** — `Supabase`, `Appwrite`, `Prisma`, `PostHog`, `PayPal`, `Square`, `Adyen`, `Chargebee`, `Kinde`, `Descope`, `Lemon Squeezy`.
+  - **3 / 49 (`6.1%`)** returned **non-`405` broken links** inside our up-to-8-link `/llms.txt` sample:
+    - **`CockroachDB`**: 2× `HTTP 404` (`/download/`, `/pricing.json`)
+    - **`Polar`**: 1× `HTTP 404` (`/docs/package.json`)
+    - **`Square`**: 1× `HTTP 503` (`/docs/build-basics/common-api-patterns/idempotency`)
+  - **6 / 49 (`12.2%`)** returned **`HTTP 405 Method Not Allowed`** on `GET` to likely `POST`-only MCP endpoints inside `/llms.txt` (`Clerk`, `Auth0`, `Better Auth`, `Resend`, `Twilio`, `OpenRouter`) — **excluded from dead-link penalties (`0` deduction)** and listed transparently in [`data/verification-evidence.md`](data/verification-evidence.md).
+  - **Payments & Billing** averaged lowest overall (**`89.8`**, **50%** `text/markdown`); **Email & Notifications** led Markdown adoption (**100%**).
+
+**Download Data:** [`sdk-bench-50.csv`](data/sdk-bench-50.csv) · [`sdk-bench-50.json`](data/sdk-bench-50.json) · [`category-summary.csv`](data/category-summary.csv) · [`verification-evidence.md`](data/verification-evidence.md)  
+**Test your own docs free:** [ornitorank.me/tools/agent-docs-qa](https://ornitorank.me/tools/agent-docs-qa?utm_source=github&utm_medium=coding_agent_sdk_bench) · **Powered by:** [OrnitoRank (MIT)](https://github.com/emirflux/ornitorank)
 
 ---
 
@@ -28,17 +33,17 @@
   </a>
 </p>
 
-| Category | Total | Reachable | WAF Blocked | Mean DX Score | `text/markdown` % | `/llms.txt` % | Sites w/ Dead Links |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Scraping & AI Infra** | 10 | 9 | **1** | **97.3** | 88.9% | 100.0% | 1 |
-| **Email & Notifications** | 10 | 10 | 0 | **95.8** | **100.0%** | 90.0% | 2 |
-| **Auth** | 10 | 10 | 0 | **92.8** | 80.0% | 100.0% | 3 |
-| **Database & Backend** | 10 | 10 | 0 | **91.6** | 70.0% | 100.0% | 1 |
-| **Payments & Billing** | 10 | 10 | 0 | **90.4** | **50.0%** | 90.0% | 1 |
+| Category | Total | Reachable | WAF Blocked | Transport Errors | Mean DX Score | `text/markdown` % | `/llms.txt` % | Sites w/ Dead Links (non-405) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Scraping & AI Infra** | 10 | 9 | **1** | 0 | **98.0** | 88.9% | 100.0% | 0 |
+| **Email & Notifications** | 10 | 10 | 0 | 0 | **97.6** | **100.0%** | 90.0% | 0 |
+| **Auth** | 10 | 10 | 0 | 0 | **95.2** | 80.0% | 100.0% | 0 |
+| **Database & Backend** | 10 | 10 | 0 | 0 | **91.6** | 70.0% | 100.0% | 1 |
+| **Payments & Billing** | 10 | 10 | 0 | 0 | **89.8** | **50.0%** | 90.0% | 2 |
 
 ---
 
-## 2. Notable Gaps vs. 100/100 Leaders
+## 2. Notable Gaps vs. 100/100 Heuristic Leaders
 
 <p align="center">
   <a href="https://ornitorank.me/tools/agent-docs-qa?utm_source=github&utm_medium=coding_agent_sdk_bench_gap">
@@ -49,24 +54,22 @@
   </a>
 </p>
 
-| SDK / API | Category | Status | Score | `text/markdown` | `/llms.txt` (Dead) | Key Finding(s) |
+| SDK / API | Category | Status | Score | `text/markdown` | `/llms.txt` (Dead / 405) | Key Finding(s) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Algolia** | Scraping & AI Infra | `waf_blocked` | — | No | No | `HTTP_403_WAF` |
-| **Convex** | Database & Backend | `ok` | **74** | Yes | Yes (0) | `JS_SHELL_RISK` |
-| **Lemon Squeezy** | Payments & Billing | `ok` | **78** | No | No | `NO_TEXT_MARKDOWN`, `LLMS_TXT_MISSING` |
-| **Auth0** | Auth | `ok` | **84** | Yes | Yes (**2 dead**) | `LLMS_DEAD_LINKS` |
-| **CockroachDB** | Database & Backend | `ok` | **84** | Yes | Yes (**2 dead**) | `LLMS_DEAD_LINKS` |
-| **Descope / Kinde** | Auth | `ok` | **86** | No | Yes (0) | `NO_TEXT_MARKDOWN` |
-| **Adyen / Chargebee / PayPal / Square** | Payments & Billing | `ok` | **86** | No | Yes (0) | `NO_TEXT_MARKDOWN` |
-| **SendGrid** | Email & Notifications | `ok` | **88** | Yes | No | `LLMS_TXT_MISSING` |
-| **Twilio** | Email & Notifications | `ok` | **88** | Yes | Yes (**2 dead**) | `LLMS_DEAD_LINKS` |
-| **Better Auth** | Auth | `ok` | **90** | Yes | Yes (**1 dead**) | `LLMS_DEAD_LINKS` |
-| **Supabase / Appwrite / Prisma / PostHog** | DB / Infra | `ok` | **90** | No | Yes (0) | `NO_TEXT_MARKDOWN` |
-| **Clerk / Resend / Polar / OpenRouter** | Auth / Email / Pay / AI | `ok` | **94** | Yes | Yes (**1 dead**) | `LLMS_DEAD_LINKS` |
+| **Convex** | Database & Backend | `ok` | **74** | Yes | Yes (0 / 0) | `JS_SHELL_RISK`, `NO_OPENAPI_OR_MCP` |
+| **Lemon Squeezy** | Payments & Billing | `ok` | **78** | No | No | `NO_TEXT_MARKDOWN`, `LLMS_TXT_MISSING`, `NO_OPENAPI_OR_MCP` |
+| **Square** | Payments & Billing | `ok` | **80** | No | Yes (**1× 503** / 0) | `NO_TEXT_MARKDOWN`, `LLMS_DEAD_LINKS`, `NO_OPENAPI_OR_MCP` |
+| **CockroachDB** | Database & Backend | `ok` | **84** | Yes | Yes (**2× 404** / 0) | `LLMS_DEAD_LINKS`, `NO_OPENAPI_OR_MCP` |
+| **Descope / Kinde** | Auth | `ok` | **86** | No | Yes (0 / 0) | `NO_TEXT_MARKDOWN`, `NO_OPENAPI_OR_MCP` |
+| **Adyen / Chargebee / PayPal** | Payments & Billing | `ok` | **86** | No | Yes (0 / 0) | `NO_TEXT_MARKDOWN`, `NO_OPENAPI_OR_MCP` |
+| **SendGrid** | Email & Notifications | `ok` | **88** | Yes | No | `LLMS_TXT_MISSING`, `NO_OPENAPI_OR_MCP` |
+| **Supabase / Appwrite / Prisma / PostHog** | DB / Infra | `ok` | **90** | No | Yes (0 / 0) | `NO_TEXT_MARKDOWN` |
+| **Polar** | Payments & Billing | `ok` | **94** | Yes | Yes (**1× 404** / 0) | `LLMS_DEAD_LINKS` |
 
-**100 / 100 Leaders (`14`):** `WorkOS`, `SuperTokens`, `Turso`, `Neon`, `Creem`, `Loops`, `Plunk`, `Novu`, `Knock`, `Tavily`, `Exa`, `Firecrawl`, `Cloudflare`, `Vercel`.
+**`100 / 100` on HTTP Heuristics (`18`):** `Clerk`, `SuperTokens`, `WorkOS`, `Neon`, `Turso`, `Knock`, `Loops`, `Novu`, `Plunk`, `Resend`, `Twilio`, `Creem`, `Cloudflare`, `Exa`, `Firecrawl`, `OpenRouter`, `Tavily`, `Vercel`.
 
-> **Honesty caveat:** An HTTP 403 returned to `OrnitoBot/1.0` flags strict bot protection — it does not prove verified OpenAI/Anthropic IP ranges are blocked. Always confirm live hits with zero-cookie Edge telemetry.
+> **Scoring transparency:** `100/100` means zero deductions on the 6 HTTP heuristics documented in [`METHODOLOGY.md`](METHODOLOGY.md) — not universal perfection across all coding agents. `/llms.txt` checks up to **8 sampled links**, and token savings fall back to `ceil(bytes / 4)` when `x-markdown-tokens` is absent.
 
 ---
 
