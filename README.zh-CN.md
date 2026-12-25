@@ -1,4 +1,4 @@
-[English](README.md) · **简体中文** · [方法论](METHODOLOGY.md) · [原始验证证据](data/verification-evidence.md)
+[English](README.md) · **简体中文** · [交互式看板 (Pages)](https://emirflux.github.io/coding-agent-sdk-bench/) · [方法论](METHODOLOGY.md) · [原始验证证据](data/verification-evidence.md)
 
 # Coding-Agent SDK Bench (`v2026.12.25`)
 

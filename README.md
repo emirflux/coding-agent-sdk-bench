@@ -1,4 +1,4 @@
-**English** · [简体中文](README.zh-CN.md) · [Methodology](METHODOLOGY.md) · [Raw Evidence](data/verification-evidence.md)
+**English** · [简体中文](README.zh-CN.md) · [Interactive Explorer (Pages)](https://emirflux.github.io/coding-agent-sdk-bench/) · [Methodology](METHODOLOGY.md) · [Raw Evidence](data/verification-evidence.md)
 
 # Coding-Agent SDK Bench (`v2026.12.25`)
 

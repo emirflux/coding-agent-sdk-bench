@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coding-Agent SDK Bench — HTTP Agent-Readability Across 50 API Docs</title>
+  <meta name="description" content="Open, reproducible MIT benchmark auditing deterministic HTTP agent-readability signals across 50 popular API/SDK docs (Auth, Database, Payments, Email, AI Infra). Verified 2026-12-25 UTC." />
+  <link rel="canonical" href="https://emirflux.github.io/coding-agent-sdk-bench/" />
+  <meta property="og:title" content="Coding-Agent SDK Bench (50 API Docs, MIT Dataset)" />
+  <meta property="og:description" content="49/50 HTTP 200, 11/49 missing Accept: text/markdown, 3/49 non-405 /llms.txt errors, and 6 POST-only MCP HTTP 405 endpoints transparently excluded." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://emirflux.github.io/coding-agent-sdk-bench/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Coding-Agent SDK Bench (2026.12.25)",
+    "description": "Deterministic HTTP agent-readability signal benchmark across 50 popular API and SDK documentation sites across Auth, Database & Backend, Email & Notifications, Payments & Billing, and Scraping & AI Infra.",
+    "url": "https://emirflux.github.io/coding-agent-sdk-bench/",
+    "sameAs": "https://github.com/emirflux/coding-agent-sdk-bench",
+    "license": "https://opensource.org/licenses/MIT",
+    "version": "2026.12.25",
+    "dateModified": "2026-12-25",
+    "creator": {
+      "@type": "Organization",
+      "name": "OrnitoRank",
+      "url": "https://ornitorank.me"
+    },
+    "distribution": [
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://raw.githubusercontent.com/emirflux/coding-agent-sdk-bench/main/data/sdk-bench-50.json"
+      },
+      {
+        "@type": "DataDownload",
+        "encodingFormat": "text/csv",
+        "contentUrl": "https://raw.githubusercontent.com/emirflux/coding-agent-sdk-bench/main/data/sdk-bench-50.csv"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #fafafe;
+      --surface: #ffffff;
+      --ink: #0f0d24;
+      --muted: #5a5772;
+      --border: #e4e2f0;
+      --accent: #6d38f5;
+      --accent-soft: #f0ecfe;
+      --ok: #047857;
+      --ok-bg: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --bad: #b91c1c;
+      --bad-bg: #fef2f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px;
+      padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      background: var(--accent-soft); color: var(--accent); padding: 4px 10px; border-radius: 999px;
+    }
+    h1 { margin: 10px 0 6px; font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.02em; }
+    .sub { margin: 0; color: var(--muted); max-width: 720px; font-size: 15px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid var(--border);
+      background: var(--surface); color: var(--ink);
+    }
+    .btn-primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 22px 0;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .kpi .val { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+    .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .note {
+      background: #f4f2fc; border: 1px solid #ded8f8; border-radius: 12px; padding: 14px 16px;
+      font-size: 13px; color: #2b2747; margin-bottom: 20px;
+    }
+    .note a { color: var(--accent); font-weight: 600; }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+      font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .search-sort { display: flex; flex-wrap: wrap; gap: 8px; }
+    input, select {
+      padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface);
+      font-size: 13px; color: var(--ink);
+    }
+    .table-wrap {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 13px; }
+    th {
+      font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+      background: #f8f7fc; position: sticky; top: 0;
+    }
+    tr:last-child td { border-bottom: 0; }
+    tr:hover td { background: #fbfafe; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .tag {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .tag-ok { background: var(--ok-bg); color: var(--ok); }
+    .tag-warn { background: var(--warn-bg); color: var(--warn); }
+    .tag-bad { background: var(--bad-bg); color: var(--bad); }
+    .sdk-link { color: var(--ink); font-weight: 700; text-decoration: none; }
+    .sdk-link:hover { color: var(--accent); text-decoration: underline; }
+    .score-num { font-weight: 800; }
+    footer {
+      margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <span class="badge">MIT Open Benchmark · v2026.12.25</span>
+        <h1>Coding-Agent SDK Bench</h1>
+        <p class="sub">
+          Interactive explorer of deterministic HTTP agent-readability signals across <strong>50 popular API/SDK documentation sites</strong>
+          (crawled <span class="mono">2026-12-25 UTC</span> via <span class="mono">OrnitoBot/1.0</span>).
+        </p>
+      </div>
+      <div class="cta-row">
+        <a class="btn" href="https://github.com/emirflux/coding-agent-sdk-bench">GitHub Repo (CSV/JSON)</a>
+        <a class="btn btn-primary" href="https://ornitorank.me/tools/agent-docs-qa?utm_source=github_pages&utm_medium=sdk_bench">Test Your Own Docs Free →</a>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpis">
+      <div class="kpi"><div class="val">49 / 50</div><div class="lbl">HTTP 200 reachable (0 transport errors)</div></div>
+      <div class="kpi"><div class="val">94.4</div><div class="lbl">Mean HTTP DX heuristic score</div></div>
+      <div class="kpi"><div class="val">11 / 49</div><div class="lbl">Missing <span class="mono">Accept: text/markdown</span> (22.4%)</div></div>
+      <div class="kpi"><div class="val">3 / 49</div><div class="lbl">True non-405 <span class="mono">/llms.txt</span> errors (8-link sample)</div></div>
+      <div class="kpi"><div class="val">18 / 49</div><div class="lbl">Perfect 100/100 heuristic score</div></div>
+    </section>
+
+    <div class="note">
+      <strong>Scope &amp; Transparency:</strong> This benchmark measures <em>deterministic HTTP agent-readability signals</em>
+      (Markdown negotiation, <span class="mono">/llms.txt</span>, No-JS words, WAF response, OpenAPI/MCP discovery) —
+      <strong>not</strong> live Claude Code or Cursor task-completion rates.
+      Six docs (Clerk, Auth0, Better Auth, Resend, Twilio, OpenRouter) returned <span class="mono">HTTP 405 Method Not Allowed</span>
+      on <span class="mono">GET</span> to POST-only MCP endpoints listed inside <span class="mono">/llms.txt</span>; those are excluded from dead-link penalties (<span class="mono">0</span> deduction).
+      Algolia's <span class="mono">HTTP 403</span> reflects a WAF challenge to <span class="mono">OrnitoBot/1.0</span>, not verified Anthropic/OpenAI bot IPs.
+      See <a href="https://github.com/emirflux/coding-agent-sdk-bench/blob/main/METHODOLOGY.md">METHODOLOGY.md</a> &amp;
+      <a href="https://github.com/emirflux/coding-agent-sdk-bench/blob/main/data/verification-evidence.md">raw HTTP evidence</a>.
+    </div>
+
+    <div class="controls">
+      <div class="pills" id="categoryPills"></div>
+      <div class="search-sort">
+        <input id="search" type="search" placeholder="Search SDK or URL..." aria-label="Search SDK" />
+        <select id="sort" aria-label="Sort results">
+          <option value="score_desc">Sort: Score (High → Low)</option>
+          <option value="score_asc">Sort: Score (Low → High)</option>
+          <option value="name_asc">Sort: Name (A → Z)</option>
+          <option value="savings_desc">Sort: Token Savings</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>SDK / API</th>
+            <th>Category</th>
+            <th>Score</th>
+            <th>HTTP</th>
+            <th>Markdown</th>
+            <th>Token Savings</th>
+            <th>/llms.txt</th>
+            <th>No-JS Words</th>
+            <th>Findings</th>
+          </tr>
+        </thead>
+        <tbody id="rows">
+          <tr><td colspan="9">Loading benchmark dataset...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <div>Data: <a href="./sdk-bench-50.json">sdk-bench-50.json</a> · <a href="https://raw.githubusercontent.com/emirflux/coding-agent-sdk-bench/main/data/sdk-bench-50.csv">CSV</a> · <a href="https://github.com/emirflux/coding-agent-sdk-bench/blob/main/CITATION.cff">Cite (CFF)</a></div>
+      <div>Part of <a href="https://ornitorank.me?utm_source=github_pages&utm_medium=sdk_bench_footer">OrnitoRank</a> · <a href="https://emirflux.github.io/open-geo-benchmarks/">open-geo-benchmarks</a> · <a href="https://github.com/emirflux/slimdom">slimdom</a></div>
+    </footer>
+  </div>
+
+  <script>
+    const state = { sdks: [], category: "All", query: "", sort: "score_desc" };
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function scoreTag(score, status) {
+      if (status !== "ok") return `<span class="tag tag-bad">WAF ${esc(status)}</span>`;
+      if (score >= 95) return `<span class="tag tag-ok score-num">${score}/100</span>`;
+      if (score >= 80) return `<span class="tag tag-warn score-num">${score}/100</span>`;
+      return `<span class="tag tag-bad score-num">${score}/100</span>`;
+    }
+
+    function llmsCell(r) {
+      if (!r.llms_txt_found) return `<span class="tag tag-warn">Missing</span>`;
+      if (r.llms_dead_links > 0) return `<span class="tag tag-bad">${r.llms_dead_links} err</span>`;
+      if (r.llms_get_405_links > 0) return `<span class="tag tag-ok">OK</span> <span class="mono" title="POST-only MCP endpoint returned 405 on GET (excluded from penalty)">(${r.llms_get_405_links}× 405*)</span>`;
+      return `<span class="tag tag-ok">OK</span>`;
+    }
+
+    function render() {
+      const q = state.query.trim().toLowerCase();
+      let list = state.sdks.filter((r) => {
+        if (state.category !== "All" && r.category !== state.category) return false;
+        if (q && !`${r.name} ${r.category} ${r.docs_url} ${r.findings}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      list.sort((a, b) => {
+        if (state.sort === "name_asc") return a.name.localeCompare(b.name);
+        if (state.sort === "savings_desc") return (b.token_savings_pct ?? -1) - (a.token_savings_pct ?? -1);
+        const sa = a.status === "ok" ? (a.agent_dx_score ?? -1) : -1;
+        const sb = b.status === "ok" ? (b.agent_dx_score ?? -1) : -1;
+        return state.sort === "score_asc" ? sa - sb : sb - sa;
+      });
+
+      const tbody = document.getElementById("rows");
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="9">No matching SDKs.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((r) => `
+        <tr>
+          <td><a class="sdk-link" href="${esc(r.docs_url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a></td>
+          <td>${esc(r.category)}</td>
+          <td>${scoreTag(r.agent_dx_score, r.status)}</td>
+          <td class="mono">${esc(r.http_status)}</td>
+          <td>${r.supports_markdown ? '<span class="tag tag-ok">Yes</span>' : '<span class="tag tag-warn">No</span>'}</td>
+          <td class="mono">${r.supports_markdown && r.token_savings_pct != null ? esc(r.token_savings_pct) + "%" : "—"}</td>
+          <td>${llmsCell(r)}</td>
+          <td class="mono">${r.visible_words_nojs != null ? esc(r.visible_words_nojs) : "—"}</td>
+          <td class="mono">${esc(r.findings || (r.js_shell_risk ? "JS_SHELL_RISK" : "—"))}</td>
+        </tr>
+      `).join("");
+    }
+
+    function initPills(sdks) {
+      const cats = ["All", ...new Set(sdks.map((s) => s.category))];
+      const el = document.getElementById("categoryPills");
+      el.innerHTML = cats.map((c) => `<button class="pill ${c === "All" ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+      el.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-cat]");
+        if (!btn) return;
+        state.category = btn.dataset.cat;
+        el.querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p === btn));
+        render();
+      });
+    }
+
+    fetch("./sdk-bench-50.json")
+      .then((r) => r.json())
+      .then((data) => {
+        state.sdks = data.sdks || [];
+        initPills(state.sdks);
+        render();
+      })
+      .catch(() => {
+        document.getElementById("rows").innerHTML = `<tr><td colspan="9">Failed to load sdk-bench-50.json</td></tr>`;
+      });
+
+    document.getElementById("search").addEventListener("input", (e) => { state.query = e.target.value; render(); });
+    document.getElementById("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+  </script>
+</body>
+</html>
