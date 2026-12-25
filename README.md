@@ -83,6 +83,19 @@ python scripts/generate_charts.py
 
 Add your own API docs or re-run after fixing a dead link: [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## GitHub Action (CI Gate for Your Docs)
+
+Add deterministic HTTP agent-readability checks to any PR or schedule:
+
+```yaml
+- uses: emirflux/coding-agent-sdk-bench@main
+  with:
+    docs-url: https://docs.yourcompany.com
+    min-score: "80"
+    fail-on-waf: "true"
+    fail-on-js-shell: "true"
+```
+
 ## Related Ecosystem
 
 - **[`emirflux/open-geo-benchmarks`](https://github.com/emirflux/open-geo-benchmarks)** — Reproducible GEO Engine benchmark + 10,344-domain index

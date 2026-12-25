@@ -1,0 +1,35 @@
+{
+  "title": "Coding-Agent SDK Bench: Deterministic HTTP Agent-Readability Benchmark Across 50 API Docs",
+  "description": "Open, reproducible MIT dataset auditing deterministic HTTP agent-readability signals (Accept: text/markdown negotiation, /llms.txt link integrity excluding POST-only HTTP 405 MCP endpoints, raw no-JS word density, OpenAPI/MCP discovery, and WAF status) across 50 popular API/SDK documentation sites.",
+  "upload_type": "dataset",
+  "version": "2026.12.25",
+  "publication_date": "2026-12-25",
+  "creators": [
+    {
+      "name": "OrnitoRank (emirflux)",
+      "affiliation": "OrnitoRank"
+    }
+  ],
+  "license": "mit",
+  "keywords": [
+    "benchmark",
+    "coding-agents",
+    "api-documentation",
+    "llms-txt",
+    "mcp",
+    "markdown",
+    "developer-experience"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://emirflux.github.io/coding-agent-sdk-bench/",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://ornitorank.me/benchmarks/coding-agent-sdk-bench-2026",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ]
+}

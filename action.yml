@@ -1,0 +1,35 @@
+name: "Agent Docs Readability CI Gate"
+description: "Check deterministic HTTP agent-readability signals (text/markdown, /llms.txt excluding POST-only 405 MCP endpoints, No-JS words, WAF 403) in CI."
+author: "OrnitoRank (emirflux)"
+branding:
+  icon: "check-circle"
+  color: "purple"
+
+inputs:
+  docs-url:
+    description: "API or SDK documentation URL to audit."
+    required: true
+  min-score:
+    description: "Minimum heuristic score (0-100) required to pass."
+    required: false
+    default: "80"
+  fail-on-waf:
+    description: "Fail the job if OrnitoBot/1.0 hits a WAF challenge (403/429/503)."
+    required: false
+    default: "true"
+  fail-on-js-shell:
+    description: "Fail the job if raw no-JS HTML has fewer than 40 visible words."
+    required: false
+    default: "true"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run HTTP Agent-Readability Check
+      shell: bash
+      run: |
+        python3 "${{ github.action_path }}/bench/check_single_doc.py" \
+          "${{ inputs.docs-url }}" \
+          "${{ inputs.min-score }}" \
+          "${{ inputs.fail-on-waf }}" \
+          "${{ inputs.fail-on-js-shell }}"
