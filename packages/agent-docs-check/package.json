@@ -1,0 +1,38 @@
+{
+  "name": "agent-docs-check",
+  "version": "0.1.0",
+  "description": "Zero-dependency CLI to audit any API/SDK docs URL for deterministic HTTP agent-readability signals (Accept: text/markdown, /llms.txt links excluding HTTP 405, raw no-JS words, WAF blocks).",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "agent-docs-check": "./bin/agent-docs-check.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "ai-agents",
+    "claude-code",
+    "cursor",
+    "llms-txt",
+    "markdown",
+    "documentation",
+    "devrel",
+    "mcp",
+    "cli"
+  ],
+  "author": "OrnitoRank (https://ornitorank.me)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/emirflux/coding-agent-sdk-bench.git",
+    "directory": "packages/agent-docs-check"
+  },
+  "homepage": "https://github.com/emirflux/coding-agent-sdk-bench#readme",
+  "bugs": {
+    "url": "https://github.com/emirflux/coding-agent-sdk-bench/issues"
+  }
+}

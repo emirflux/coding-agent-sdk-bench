@@ -75,6 +75,17 @@
 
 ## 3. Reproduce in One Command
 
+### Zero-Install Node CLI (`packages/agent-docs-check`)
+
+```bash
+npx agent-docs-check https://docs.stripe.com
+npx agent-docs-check https://supabase.com/docs --json
+```
+
+*(Zero dependencies, Node 18+. Source lives in [`packages/agent-docs-check/`](packages/agent-docs-check/) — excludes `HTTP 405` POST-only MCP endpoints from dead-link penalties.)*
+
+### Full 50-SDK Python Benchmark
+
 ```bash
 pip install ornitorank httpx
 python bench/run_sdk_docs_bench.py
