@@ -5,6 +5,7 @@ type: dataset
 authors:
   - family-names: "OrnitoRank"
     alias: "emirflux"
+    orcid: "https://orcid.org/0009-0006-5144-8464"
     website: "https://ornitorank.me"
 repository-code: "https://github.com/emirflux/coding-agent-sdk-bench"
 url: "https://emirflux.github.io/coding-agent-sdk-bench/"
